@@ -1,0 +1,40 @@
+{
+  "id": "com.antigravity.premiere.studio.uxp",
+  "name": "Premiere Pro Studio MCP (UXP)",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": {
+    "app": "premierepro",
+    "minVersion": "25.1.0",
+    "data": {
+      "loadEvent": "startup"
+    }
+  },
+  "manifestVersion": 5,
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "premiereStudioPanel",
+      "label": {
+        "default": "Premiere Studio MCP"
+      },
+      "minimumSize": { "width": 300, "height": 320 },
+      "maximumSize": { "width": 1200, "height": 1200 },
+      "preferredDockedSize": { "width": 400, "height": 580 },
+      "preferredFloatingSize": { "width": 440, "height": 620 }
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "fullAccess",
+    "network": {
+      "domains": [
+        "ws://127.0.0.1",
+        "ws://127.0.0.1:*",
+        "ws://localhost",
+        "ws://localhost:*",
+        "http://127.0.0.1",
+        "http://localhost"
+      ]
+    }
+  }
+}

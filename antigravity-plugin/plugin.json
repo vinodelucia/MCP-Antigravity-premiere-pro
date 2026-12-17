@@ -1,0 +1,12 @@
+{
+  "name": "premiere-pro-studio",
+  "displayName": "Premiere Pro Studio",
+  "description": "Estúdio portátil v3 para Adobe Premiere Pro 2027+ com ponte híbrida UXP/CEP multilíngue, progresso ao vivo, restauração rápida de Backups, glossário Whisper, Brand Kits por cliente, AutoZoom/AutoB-Roll/AutoSFX, Split-Screen 2 pessoas, Color Match, Pacote de Publicação e QC técnico.",
+  "version": "3.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Verifique o status do Premiere e faça o auto-briefing completo do vídeo/sequência ativa",
+    "Descubra os 5 melhores cortes virais deste vídeo e monte os aprovados em 9:16 com Smart Reframe e legendas Hormozi",
+    "Limpe silêncios e vícios de fala com micro-crossfades e rode o QC técnico pré-entrega"
+  ]
+}

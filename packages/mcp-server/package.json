@@ -1,0 +1,19 @@
+{
+  "name": "@premiere-studio/mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "premiere-pro-studio-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@premiere-studio/bridge-hub": "*",
+    "@premiere-studio/contracts": "*",
+    "zod": "^3.24.0"
+  }
+}

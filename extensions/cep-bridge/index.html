@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Premiere Studio · CEP</title>
+  <link rel="stylesheet" href="panel-glass.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="chrome-shell apple-glass-chrome">
+      <div class="topbar">
+        <div class="brand">
+          <span class="title">Premiere Studio</span>
+          <span class="version-tag">CEP · v3</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="status-badge" class="badge">Connecting...</span>
+          <button id="backups-btn" class="ghost-btn" type="button" title="Abrir ou restaurar backups da pasta Backups">Backups</button>
+          <button id="theme-toggle-btn" class="icon-btn" type="button" title="Alternar tema Claro/Escuro" aria-label="Alternar tema">
+            <svg id="theme-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+          <button id="reconnect-btn" class="ghost-btn" type="button">Reconnect</button>
+        </div>
+      </div>
+
+      <div id="live-progress" class="progress-strip" role="status" aria-live="polite">
+        <div class="progress-head">
+          <span id="progress-label" class="progress-job">Processando...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="telemetry-items">
+          <span>PPro <strong id="ppro-version">-</strong></span>
+          <span>Porta <strong id="hub-port">-</strong></span>
+          <span>QE <strong id="qe-status">-</strong></span>
+        </div>
+        <span id="cmd-count">50 comandos</span>
+      </div>
+
+      <nav class="segmented" aria-label="Navegação do painel">
+        <button id="tab-btn-commands" class="tab-btn active" data-tab="commands" type="button">Comandos (52)</button>
+        <button id="tab-btn-workflows" class="tab-btn" data-tab="workflows" type="button">Fluxos (10)</button>
+        <button id="tab-btn-logs" class="tab-btn" data-tab="logs" type="button">Logs</button>
+      </nav>
+
+      <div id="commands-toolbar" class="commands-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="cmd-search" class="search-input" type="text" placeholder="Buscar comando, efeito, legenda, reframe..." />
+          <button id="cmd-search-clear" class="search-clear" type="button" title="Limpar busca" aria-label="Limpar busca">×</button>
+        </div>
+        <div id="cat-pills" class="pills"></div>
+      </div>
+    </header>
+
+    <main class="content-scroll">
+      <section id="pane-commands">
+        <div id="pinned-section" style="display:none;">
+          <div class="section-header">
+            <span>Fixados</span>
+            <span id="pinned-count">0</span>
+          </div>
+          <div id="pinned-list" class="settings-group apple-glass-surface"></div>
+        </div>
+
+        <div class="section-header">
+          <span id="all-section-label">Todos os Comandos</span>
+          <span id="all-section-count">50</span>
+        </div>
+        <div id="cmd-list" class="settings-group apple-glass-surface"></div>
+      </section>
+
+      <section id="pane-workflows" style="display:none;">
+        <div class="section-header">
+          <span>Fluxos Guiados</span>
+          <span>6</span>
+        </div>
+        <div id="wf-list" class="settings-group apple-glass-surface"></div>
+      </section>
+
+      <section id="pane-logs" style="display:none;">
+        <div class="logs-toolbar">
+          <span class="section-header" style="padding:0;">Registro da Ponte</span>
+          <div class="logs-actions">
+            <button id="copy-logs-btn" class="ghost-btn" type="button">Copiar Logs</button>
+            <button id="clear-logs-btn" class="ghost-btn" type="button">Limpar</button>
+          </div>
+        </div>
+        <div class="apple-glass-surface">
+          <div class="log" id="log-box"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="backups-overlay" class="backups-overlay" role="dialog" aria-modal="true" aria-label="Backups rápidos">
+    <div class="backups-modal apple-glass-overlay">
+      <div class="backups-header">
+        <div>
+          <div class="backups-title">Backups da Timeline</div>
+          <div id="backups-active-seq" class="backups-sub">Sequência ativa: -</div>
+        </div>
+        <button id="backups-close-btn" class="ghost-btn" type="button">Fechar</button>
+      </div>
+      <div id="backups-list" class="backups-list"></div>
+    </div>
+  </div>
+
+  <div id="glass-toast" class="glass-toast apple-glass-overlay" role="status" aria-live="polite"></div>
+
+  <script src="commands-catalog.js"></script>
+  <script src="panel-ui.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

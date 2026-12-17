@@ -1,0 +1,40 @@
+{
+  "id": "anuncios-rota-rt",
+  "name": "Anuncios ROTA e RT",
+  "description": "Estrutura de bins para criativos ROTA e RT",
+  "targetAspect": "16:9",
+  "captionStyle": "hormozi_pop",
+  "autoEmoji": true,
+  "uppercase": true,
+  "targetLufs": -14,
+  "bins": [
+    "Backups",
+    "ROTA",
+    "ROTA/vid01",
+    "ROTA/vid02",
+    "ROTA/vid03",
+    "ROTA/vid04",
+    "ROTA/vid05",
+    "RT",
+    "RT/vid01",
+    "RT/vid02",
+    "RT/vid03"
+  ],
+  "lumetri": {
+    "exposure": 0.3,
+    "contrast": 10,
+    "highlights": 5,
+    "shadows": -10,
+    "whites": 5,
+    "blacks": 0,
+    "temperature": 5,
+    "saturation": 110,
+    "vibrance": 10
+  },
+  "glossary": [],
+  "editingDefaults": {
+    "minSilenceSec": 0.18,
+    "autoZoomPattern": "punch_in_out"
+  },
+  "builtIn": false
+}

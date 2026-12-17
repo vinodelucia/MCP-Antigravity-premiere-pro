@@ -1,0 +1,244 @@
+{
+  "id": "rota-rt-user-style",
+  "name": "Estilo Anuncios ROTA/RT",
+  "format": "vsl",
+  "samplesAnalyzed": 1,
+  "diffSessionsLearned": 6,
+  "confidence": 0.92,
+  "pacing": {
+    "avgClipDurationSec": 2.585,
+    "hookAvgClipDurationSec": 3.168,
+    "estimatedCutPaddingSec": 0.02,
+    "minSilenceCutSec": 0.177,
+    "removedFillerRatio": 0.009,
+    "pullsOpeningHook": false
+  },
+  "motion": {
+    "preferredZoomPattern": "static",
+    "avgZoomBoostPct": 0,
+    "zoomFrequencySec": 0,
+    "usesKeyframedScale": false
+  },
+  "broll": {
+    "usesBroll": true,
+    "brollFrequencySec": 2.96,
+    "avgBrollDurationSec": 2.59,
+    "brollCoveragePct": 100
+  },
+  "audio": {
+    "voiceAvgGainDb": 0.25,
+    "musicAvgGainDb": null,
+    "musicUsesDucking": false,
+    "sfxAvgGainDb": null,
+    "sfxFrequencySec": null
+  },
+  "color": {
+    "lumetriAvg": {
+      "exposure": 0.3,
+      "contrast": 10,
+      "highlights": 5,
+      "shadows": -10,
+      "whites": 5,
+      "blacks": 0,
+      "temperature": 5,
+      "saturation": 110,
+      "vibrance": 10
+    }
+  },
+  "learnedRules": [
+    {
+      "id": "user_1797444334145",
+      "category": "captions",
+      "rule": "Em vídeos 16:9 (1920x1080), inserir o overlay .mov de legendas animadas (qtrle argb Alpha transparente, Montserrat 56, marginV 82, destaque #FF9D2E) na trilha Vídeo 4 (videoTrackIndex: 3) com Posição ajustada para [0.5, 0.3888889] (960, 420 px).",
+      "reason": "Posição Y=420 calibrada pelo usuário para legibilidade ideal no enquadramento 16:9 sem cobrir o rosto nem cortar embaixo",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T18:05:34.143Z"
+    },
+    {
+      "id": "user_1797436688224",
+      "category": "zoom",
+      "rule": "Na tela final (5s em Vídeo 1), aplicar o efeito FilmImpact 'Aumentar' (AE.Impact_Grow_FX) com 'Crescimento (%/s)' ajustado exatamente para 2 (2%), além da dupla transição 'Câmera de movimento' (25 frames em Vídeo 1 e 8 frames no fim de Vídeo 3).",
+      "reason": "Manter movimento sutil de apenas 2% na tela final sem zoom excessivo",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T15:58:08.218Z"
+    },
+    {
+      "id": "user_1797431521992",
+      "category": "pacing",
+      "rule": "Deixar também margem mínima extra no final de cada fala antes do corte (esperar o áudio descer até o piso + 2 frames / ~70-100ms) para concluir totalmente a descida/cauda da última sílaba.",
+      "reason": "Evitar cortar a descida final da palavra antes da conclusão natural da fala.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T14:32:01.991Z"
+    },
+    {
+      "id": "user_1797430442991",
+      "category": "pacing",
+      "rule": "Deixar margem mínima extra (2 a 3 frames / ~70-100ms antes do cruzamento de limiar) no início de cada fala após o corte para preservar toda a subida/ataque consonantal do áudio.",
+      "reason": "Evitar cortar o comecinho da sílaba ou ataque da voz na retomada após respiros/silêncios.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T14:14:02.988Z"
+    },
+    {
+      "id": "rule_0f347d3332",
+      "category": "broll",
+      "rule": "Usuário removeu excesso de B-Rolls: usar intervalos ligeiramente maiores.",
+      "weight": 1.5,
+      "source": "diff",
+      "updatedAt": "2026-12-16T14:32:01.959749+00:00"
+    },
+    {
+      "id": "rule_4d17bfe093",
+      "category": "pacing",
+      "rule": "Cortes ágeis (duração média ~2.6s/clipe).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T13:35:40.073416+00:00"
+    },
+    {
+      "id": "rule_fe5a4c8f11",
+      "category": "broll",
+      "rule": "Insere B-Roll na V2+ (~2.6s cada, cobertura 100.0%).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T13:35:40.074245+00:00"
+    },
+    {
+      "id": "rule_184c56da39",
+      "category": "pacing",
+      "rule": "Cortes ágeis (duração média ~1.867s/clipe).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T13:53:44.432382+00:00"
+    },
+    {
+      "id": "rule_0e25ed574a",
+      "category": "broll",
+      "rule": "Insere B-Roll na V2+ (~1.87s cada, cobertura 100.0%).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T13:53:44.432400+00:00"
+    },
+    {
+      "id": "rule_c32a39c84a",
+      "category": "pacing",
+      "rule": "Cortes ágeis (duração média ~2.017s/clipe).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:14:02.947554+00:00"
+    },
+    {
+      "id": "rule_3110df2d0e",
+      "category": "broll",
+      "rule": "Insere B-Roll na V2+ (~2.02s cada, cobertura 100.0%).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:14:02.947565+00:00"
+    },
+    {
+      "id": "rule_9f7a3ebc03",
+      "category": "pacing",
+      "rule": "Cortes ágeis (duração média ~3.3s/clipe).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:38:34.715700+00:00"
+    },
+    {
+      "id": "rule_bf53c6dbfc",
+      "category": "broll",
+      "rule": "Insere B-Roll na V2+ (~3.3s cada, cobertura 100.0%).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:38:34.715709+00:00"
+    },
+    {
+      "id": "rule_871b7a984e",
+      "category": "pacing",
+      "rule": "Cortes ágeis (duração média ~2.067s/clipe).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:45:21.205350+00:00"
+    },
+    {
+      "id": "rule_bf54efd0d6",
+      "category": "broll",
+      "rule": "Insere B-Roll na V2+ (~2.07s cada, cobertura 100.0%).",
+      "weight": 1,
+      "source": "dna",
+      "updatedAt": "2026-12-16T14:45:21.205356+00:00"
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-16T13:35:40.083989+00:00",
+      "kind": "extract_dna",
+      "sequenceName": "12152026_ANUNCIOS_ROTA_VID01",
+      "summary": "DNA extraído (14 clipes V1)."
+    },
+    {
+      "timestamp": "2026-12-16T13:53:44.442117+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_ROTA_VID02",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-16T14:14:02.953623+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_ROTA_VID03",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-16T14:14:02.988Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (pacing): Deixar margem mínima extra (2 a 3 frames / ~70-100ms antes do cruzamento de limiar) no início de cada fala após o corte para preservar toda a subida/ataque consonantal do áudio."
+    },
+    {
+      "timestamp": "2026-12-16T14:32:01.966916+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_ROTA_VID04",
+      "summary": "menos B-Roll (-1)"
+    },
+    {
+      "timestamp": "2026-12-16T14:32:01.991Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (pacing): Deixar também margem mínima extra no final de cada fala antes do corte (esperar o áudio descer até o piso + 2 frames / ~70-100ms) para concluir totalmente a descida/cauda da última sílaba."
+    },
+    {
+      "timestamp": "2026-12-16T14:38:34.717912+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_ROTA_VID05",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-16T14:45:21.207197+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_POS-RT_VID01",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-16T14:50:25.299338+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12152026_ANUNCIOS_POS-RT_VID02",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-16T15:58:08.218Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (zoom): Na tela final (5s em Vídeo 1), aplicar o efeito FilmImpact 'Aumentar' (AE.Impact_Grow_FX) com 'Crescimento (%/s)' ajustado exatamente para 2 (2%), além da dupla transição 'Câmera de movimento' (25 frames em Vídeo 1 e 8 frames no fim de Vídeo 3)."
+    },
+    {
+      "timestamp": "2026-12-16T18:05:34.143Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (captions): Em vídeos 16:9 (1920x1080), inserir o overlay .mov de legendas animadas (qtrle argb Alpha transparente, Montserrat 56, marginV 82, destaque #FF9D2E) na trilha Vídeo 4 (videoTrackIndex: 3) com Posição ajustada para [0.5, 0.3888889] (960, 420 px)."
+    }
+  ],
+  "updatedAt": "2026-12-16T18:05:34.143Z",
+  "builtIn": false
+}

@@ -1,0 +1,35 @@
+{
+  "id": "default-reels-br",
+  "name": "Reels / Shorts Viral BR",
+  "description": "Padrão dinâmico 9:16 com legenda Hormozi Pop, auto-emoji, áudio a -14 LUFS e organização social.",
+  "targetAspect": "9:16",
+  "captionStyle": "hormozi_pop",
+  "autoEmoji": true,
+  "uppercase": true,
+  "targetLufs": -14,
+  "bins": ["01_RAW", "02_AUDIO", "03_BROLL", "04_GRAPHICS", "05_SEQUENCES", "Backups", "99_EXPORTS"],
+  "lumetri": {
+    "contrast": 10,
+    "saturation": 106,
+    "vibrance": 8
+  },
+  "glossary": ["Reels", "TikTok", "Shorts", "CTA", "ROI", "LTV", "CAC"],
+  "captionConfig": {
+    "fontName": "Arial Black",
+    "fontSize": 74,
+    "primaryColorHex": "#FFFFFF",
+    "highlightColorHex": "#AAFF00",
+    "outlineColorHex": "#000000",
+    "maxWordsPerLine": 3
+  },
+  "editingDefaults": {
+    "minSilenceSec": 0.3,
+    "silenceThresholdDb": -34,
+    "autoZoomPattern": "punch_in_out",
+    "autoZoomIntervalSec": 6,
+    "autoZoomBoostPct": 15,
+    "brollIntervalSec": 5,
+    "sfxGainDb": -17
+  },
+  "exportNotes": "H.264 1080x1920 30fps VBR 15-20 Mbps, -14 LUFS, -1.0 dBTP max"
+}

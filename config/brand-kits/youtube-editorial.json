@@ -1,0 +1,37 @@
+{
+  "id": "youtube-editorial",
+  "name": "YouTube Editorial 16:9",
+  "description": "Padrão limpo horizontal 16:9 para aulas, corporativo, entrevistas e vídeos longos no YouTube.",
+  "targetAspect": "16:9",
+  "captionStyle": "minimal_editorial",
+  "autoEmoji": false,
+  "uppercase": false,
+  "targetLufs": -14,
+  "bins": ["01_RAW", "02_AUDIO", "03_BROLL", "04_GRAPHICS", "05_SEQUENCES", "Backups", "99_EXPORTS"],
+  "lumetri": {
+    "contrast": 6,
+    "highlights": -8,
+    "shadows": 6,
+    "saturation": 103
+  },
+  "glossary": ["Capital de Giro Líquido", "Fluxo de Caixa", "EBITDA", "DRE", "Margem Bruta"],
+  "captionConfig": {
+    "fontName": "Segoe UI",
+    "fontSize": 52,
+    "primaryColorHex": "#F4F4F5",
+    "highlightColorHex": "#0A84FF",
+    "outlineColorHex": "#18181B",
+    "marginV": 72,
+    "maxWordsPerLine": 6
+  },
+  "editingDefaults": {
+    "minSilenceSec": 0.55,
+    "silenceThresholdDb": -36,
+    "autoZoomPattern": "slow_push",
+    "autoZoomIntervalSec": 12,
+    "autoZoomBoostPct": 8,
+    "brollIntervalSec": 9,
+    "sfxGainDb": -20
+  },
+  "exportNotes": "H.264 1920x1080 / 4K, -14 LUFS"
+}

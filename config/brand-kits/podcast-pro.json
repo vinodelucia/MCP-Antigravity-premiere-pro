@@ -1,0 +1,30 @@
+{
+  "id": "podcast-pro",
+  "name": "Podcast Multicâmera Pro",
+  "description": "Configuração para podcasts 16:9 com corte multicâmera, legenda karaokê e loudness -16 LUFS.",
+  "targetAspect": "16:9",
+  "captionStyle": "karaoke_highlight",
+  "autoEmoji": false,
+  "uppercase": true,
+  "targetLufs": -16,
+  "bins": ["01_CAMERAS", "02_MICS", "03_CORTES_9x16", "04_GRAPHICS", "05_SEQUENCES", "Backups", "99_EXPORTS"],
+  "glossary": ["Podcast", "Episódio", "Patrocínio", "Spotify", "YouTube"],
+  "captionConfig": {
+    "fontName": "Arial",
+    "fontSize": 64,
+    "primaryColorHex": "#FFD700",
+    "highlightColorHex": "#FFFFFF",
+    "outlineColorHex": "#121212",
+    "maxWordsPerLine": 4
+  },
+  "editingDefaults": {
+    "minSilenceSec": 0.65,
+    "silenceThresholdDb": -38,
+    "autoZoomPattern": "alternating_cuts",
+    "autoZoomIntervalSec": 10,
+    "autoZoomBoostPct": 10,
+    "brollIntervalSec": 12,
+    "sfxGainDb": -21
+  },
+  "exportNotes": "Episódio completo em -16 LUFS; cortes verticais derivados em -14 LUFS"
+}
