@@ -10,7 +10,8 @@
     "packages/mcp-server"
   ],
   "scripts": {
-    "build": "tsc -b packages/contracts packages/bridge-hub packages/mcp-server",
+    "sync:catalog": "node scripts/sync-command-catalog.mjs",
+    "build": "node scripts/sync-command-catalog.mjs && tsc -b packages/contracts packages/bridge-hub packages/mcp-server",
     "typecheck": "tsc -b --noEmit packages/contracts packages/bridge-hub packages/mcp-server",
     "test": "vitest run",
     "clean": "node -e \"const fs=require('fs'); for(const p of ['packages/contracts/dist','packages/bridge-hub/dist','packages/mcp-server/dist','packages/contracts/tsconfig.tsbuildinfo','packages/bridge-hub/tsconfig.tsbuildinfo','packages/mcp-server/tsconfig.tsbuildinfo']) fs.rmSync(p,{recursive:true,force:true});\""

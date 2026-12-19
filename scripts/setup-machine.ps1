@@ -17,9 +17,9 @@ if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) {
 }
 
 Write-Output "=== 2. Installing npm dependencies & Building TypeScript ==="
-npm install
+npm.cmd install
 if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
-npm run build
+npm.cmd run build
 if ($LASTEXITCODE -ne 0) { throw "npm run build failed." }
 
 Write-Output "=== 3. Setting up Python Media Worker ==="
