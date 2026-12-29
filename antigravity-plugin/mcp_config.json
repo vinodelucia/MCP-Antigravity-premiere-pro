@@ -3,7 +3,7 @@
     "premiere-pro-studio": {
       "command": "node",
       "args": [
-        "c:/PROJETOS/MCP-Antigravity/packages/mcp-server/dist/index.js"
+        "c:/PROJETOS/MCP-Antigravity/dist/backend/mcp/index.js"
       ],
       "env": {
         "PREMIERE_TOOL_PROFILE": "full"

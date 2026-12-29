@@ -1,0 +1,55 @@
+{
+  "id": "corporate-ads-pro",
+  "name": "Anúncios Corporate Ads Pro",
+  "description": "Padrão completo de anúncios Corporate Ads Pro (16:9 base + derivações 9:16 e 1:1) com recorte IA V1/V3, letterings .mogrt + logos PNG com Movimento de estouro (10f) na V2, legendas Alpha na V4, tela final 5s com Aumentar 2% + Câmera de movimento (25f V1 / 8f V3), áudio -14 LUFS com ducking.",
+  "targetAspect": "16:9",
+  "captionStyle": "hormozi_pop",
+  "autoEmoji": false,
+  "uppercase": true,
+  "targetLufs": -14,
+  "bins": [
+    "Backups",
+    "IMG",
+    "TELA FINAL",
+    "LEGENDAS",
+    "ROTA",
+    "RT"
+  ],
+  "lumetri": {
+    "exposure": 0.3,
+    "contrast": 10,
+    "highlights": 5,
+    "shadows": -10,
+    "whites": 5,
+    "blacks": 0,
+    "temperature": 5,
+    "saturation": 110,
+    "vibrance": 10
+  },
+  "glossary": [
+    "Corporate Ads Pro",
+    "Rota Contábil",
+    "Studio",
+    "Intro-Series",
+    "Reforma Tributária",
+    "Simples Nacional",
+    "Lucro Presumido",
+    "Lucro Real"
+  ],
+  "captionConfig": {
+    "fontName": "Montserrat",
+    "fontSize": 56,
+    "primaryColorHex": "#FFFFFF",
+    "highlightColorHex": "#FF9D2E",
+    "outlineColorHex": "#000000",
+    "marginV": 82,
+    "maxWordsPerLine": 4
+  },
+  "editingDefaults": {
+    "minSilenceSec": 0.45,
+    "autoZoomPattern": "punch_in_out",
+    "autoZoomBoostPct": 25
+  },
+  "exportNotes": "Preset Studio_MatchSource_H264_CBR50_MaxDepth_MaxQuality.epr (H.264 Match Source CBR 50 Mbps, Profundidade Máxima, Qualidade Máxima, workArea=0). 16:9 (1920x1080), 9:16 (1080x1920) e 1:1 (1080x1080), 30fps, -14 LUFS (-1.0 dBTP max). Cortes de respiro com RMS < -54 dB em ambas as bordas (zero picote). V1/V3 espelhados com headroom, V2 logos com validação de bbox/safe-zone (Intro-Series 16:9 Scale=150 Y=0.34; Brand-Lockup Scale=11.8 Y=0.31), V4 legendas Alpha qtrle argb (zero fundo preto), A2 trilha cama -32/-36 dB (sobe até -18 dB só na Tela Final; fade-out 0.8s em intros sem End Card).",
+  "builtIn": false
+}

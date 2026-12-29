@@ -1,0 +1,58 @@
+{
+  "projectName": "Premiere Pro Studio MCP",
+  "versionTarget": "4.2.0",
+  "legacyVersion": "3.1.0",
+  "sourcePreviewVersion": "4.1.0",
+  "legacyGitTag": "v3.1.0-legacy",
+  "status": "PRONTO_PARA_HANDOFF",
+  "currentWave": 4,
+  "completedWaves": [0, 1, 2, 3, 4],
+  "nextWave": null,
+  "qaAudit": {
+    "attempts": 1,
+    "prunerInvoked": false,
+    "frontendDbViolations": 0,
+    "hardcodedSecrets": 0,
+    "clientReferencesRemaining": 0,
+    "es3Modules": 8,
+    "es3LintIssues": 0,
+    "cepHandlers": 33,
+    "liveMcpVersion": "4.2.0",
+    "liveMcpStdioTools": 26,
+    "liveMcpNonJsonStdout": 0,
+    "tsTestsPassed": "17/17",
+    "pyTestsPassed": "12/12",
+    "bridgesInstalled": true,
+    "pluginInstalledVersion": "4.2.0",
+    "verifyEnvPassed": true
+  },
+  "parameters": {
+    "tipoDeProjeto": "Extensão/Plugin + Pipeline de IA/Mídia (MCP Server + Bridges Premiere Pro)",
+    "stackPreferencial": "TypeScript/Node.js >= 20 + ExtendScript ES3 (CEP) / UXP v5 + HTML/CSS Apple Glass + Python >= 3.11 (faster-whisper, OpenCV YuNet, FFmpeg)",
+    "estrategia": "Promover v4.1 para a raiz + white-label 100% limpo + UXP probe exato + GitHub Actions CI + DX npm.cmd + README inglês GitHub Aesthetic",
+    "modoExecucao": "GUIADO",
+    "cadenciaEOrcamento": "SPRINT",
+    "usoAtualDaConta": "Não informado"
+  },
+  "keyDecisions": [
+    "Tag Git v3.1.0-legacy criada; v4.2 consolidada na raiz e subpasta duplicada removida.",
+    "White-label 100% limpo (0 ocorrências residuais de clientes).",
+    "26/26 super-tools validadas em live stdio JSON-RPC (versão 4.2.0, 0 bytes extras em stdout).",
+    "UXP probeCapabilities() alinhado (ADR-12), npm.cmd padronizado (ADR-13) e GitHub Actions CI criado.",
+    "Bridges Premiere, preset AME e plugin Antigravity v4.2.0 instalados e verificados localmente."
+  ],
+  "openAssumptions": [],
+  "artifacts": {
+    "soul": "docs/00-soul.md",
+    "briefing": "docs/01-briefing-mvp.md",
+    "architecture": "docs/02-architecture.md",
+    "apiContract": "docs/03-api-contract.md",
+    "handoff": "docs/04-handoff.md",
+    "lessonsLearned": "docs/05-lessons-learned.md",
+    "plan": ".pipeline/plan.md",
+    "budget": ".pipeline/budget.md",
+    "tracker": ".pipeline/tracker.md",
+    "ci": ".github/workflows/ci.yml"
+  },
+  "updatedAt": "2026-12-29T14:12:00-03:00"
+}

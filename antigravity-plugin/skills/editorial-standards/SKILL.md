@@ -5,7 +5,7 @@ description: Guia editorial aprofundado por formato (YouTube/Educativo, Podcast/
 
 # Padrões Editoriais & Calibragem por Formato (v3.0)
 
-Use este guia sempre que iniciar uma edição sem especificação numérica exata do usuário, carregando o `Brand Kit` correspondente (`brand_kit_manage(action="get", id=...)`).
+Use este guia sempre que iniciar uma edição sem especificação numérica exata do usuário, carregando o `Brand Kit` correspondente (`ai_profile_and_style(action="kit_*")(action="get", id=...)`).
 
 ---
 
@@ -28,19 +28,19 @@ Use este guia sempre que iniciar uma edição sem especificação numérica exat
 
 1. **NÃO aplicar `AutoZoom` agressivo quando houver:**
    - **Compartilhamento de tela, slide, planilha ou gráfico pequeno:** zoom centralizado corta títulos e números nas bordas. Use `slow_push` leve (`<= 105%`) ou mantenha `100%`.
-   - **Enquadramento já muito fechado (*close-up* no queixo/testa):** antes de aplicar `targetScale > 110%`, rode `ai_inspect_frames` para conferir margem acima da cabeça.
+   - **Enquadramento já muito fechado (*close-up* no queixo/testa):** antes de aplicar `targetScale > 110%`, rode `ai_qc_and_publish(action="inspect_frames")` para conferir margem acima da cabeça.
 2. **NÃO aplicar `AutoSilence` cego sem verificar trilhas paralelas:**
-   - Se houver música ou trilha ambiente em `A2`/`A3`, **trave `A2`/`A3` primeiro** (`timeline_manage_tracks(trackType="audio", trackIndex=1, locked=true)`).
+   - Se houver música ou trilha ambiente em `A2`/`A3`, **trave `A2`/`A3` primeiro** (`timeline_utility(action="manage_tracks", trackType="audio", trackIndex=1, locked=true)`).
    - Em vídeos emocionais, *storytelling* ou pausas dramáticas antes de uma revelação, suba `minSilenceSec` para `0.85s–1.2s` para não matar o peso dramático.
 3. **NÃO colocar legenda sobre áreas de UI do TikTok/Reels/Shorts:**
-   - Sempre valide `9:16` com `ai_inspect_frames(contactSheet=true, drawSafeZones=true)`. Em `marginV`, mantenha a legenda acima do terço inferior (`height * 0.22` a `0.26`) onde ficam descrição e botões de curtir.
+   - Sempre valide `9:16` com `ai_qc_and_publish(action="inspect_frames", contactSheet=true, drawSafeZones=true)`. Em `marginV`, mantenha a legenda acima do terço inferior (`height * 0.22` a `0.26`) onde ficam descrição e botões de curtir.
 4. **NÃO usar `batch_keep_ranges` via ExtendScript para > 80 micro-cortes:**
-   - Acima de ~80 keepRanges, prefira `timeline_generate_fcpxml` (`xmeml v4`), que importa uma timeline limpa em segundos sem risco de timeout no ExtendScript.
+   - Acima de ~80 keepRanges, prefira `timeline_fcpxml` (`xmeml v4`), que importa uma timeline limpa em segundos sem risco de timeout no ExtendScript.
 5. **Sempre passe `brandKitId` ou `glossary` ao Whisper:**
-   - Em vídeos técnicos/corporativos/clientes recorrentes, usar `glossary` (ex.: `["EBITDA", "Capital de Giro Líquido", "LTV"]`) evita erros de transcrição que quebrariam `ai_cut_by_phrase` e legendas.
+   - Em vídeos técnicos/corporativos/clientes recorrentes, usar `glossary` (ex.: `["EBITDA", "Capital de Giro Líquido", "LTV"]`) evita erros de transcrição que quebrariam `ai_rough_cut(action="cut_by_phrase")` e legendas.
 
 ---
 
 ## 3. Regra de Escalonamento Editorial
-- **Hydrogen Low** executa perfeitamente: `ai_preprocess_video`, `ai_cut_by_phrase`, `ai_detect_silences`, `ai_remove_fillers`, `clip_auto_zoom`, `ai_smart_reframe`, `ai_generate_animated_captions`, `color_lumetri_manage`, `ai_technical_qc`, `ai_build_publish_package`.
-- **Peça aprovação para subir para Hydrogen Medium/High ou Neon** (`estimate_job_cost`) quando precisar: julgar narrativa em vídeos > 25 min (`ai_find_viral_clips` / `ai_assemble_stringout`), corrigir múltiplos erros contínuos em podcast ou decidir cortes criativos em VSLs complexas.
+- **Hydrogen Low** executa perfeitamente: `media_analyze(action="preprocess")`, `ai_rough_cut(action="cut_by_phrase")`, `ai_rough_cut(action="detect_silences")`, `ai_rough_cut(action="remove_fillers")`, `clip_motion(action="auto_zoom")`, `ai_smart_reframe`, `ai_captions`, `color_lumetri`, `ai_qc_and_publish(action="technical_qc")`, `ai_qc_and_publish(action="publish_package")`.
+- **Peça aprovação para subir para Hydrogen Medium/High ou Neon** (`premiere_session(action="estimate_cost")`) quando precisar: julgar narrativa em vídeos > 25 min (`ai_viral(action="find_clips")` / `ai_stringout`), corrigir múltiplos erros contínuos em podcast ou decidir cortes criativos em VSLs complexas.

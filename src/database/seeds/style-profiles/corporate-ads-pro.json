@@ -1,0 +1,384 @@
+{
+  "id": "corporate-ads-pro",
+  "name": "Anúncios Corporate Ads Pro",
+  "format": "general",
+  "samplesAnalyzed": 0,
+  "diffSessionsLearned": 2,
+  "confidence": 0.76,
+  "pacing": {
+    "avgClipDurationSec": 0.57,
+    "hookAvgClipDurationSec": 1.095,
+    "estimatedCutPaddingSec": 0.08,
+    "minSilenceCutSec": 0.323,
+    "removedFillerRatio": 0,
+    "pullsOpeningHook": false
+  },
+  "motion": {
+    "preferredZoomPattern": "alternating_cuts",
+    "avgZoomBoostPct": 7.88,
+    "zoomFrequencySec": 3.03,
+    "usesKeyframedScale": false
+  },
+  "broll": {
+    "usesBroll": true,
+    "brollFrequencySec": 0.5,
+    "avgBrollDurationSec": 0.53,
+    "brollCoveragePct": 45
+  },
+  "audio": {
+    "voiceAvgGainDb": 0,
+    "musicAvgGainDb": -24,
+    "musicUsesDucking": true,
+    "sfxAvgGainDb": null,
+    "sfxFrequencySec": null
+  },
+  "color": {
+    "lumetriAvg": {
+      "exposure": 0.18,
+      "contrast": 15,
+      "highlights": 0,
+      "shadows": -10,
+      "whites": 0,
+      "blacks": 0,
+      "temperature": -1.88,
+      "saturation": 98.93,
+      "vibrance": 10
+    }
+  },
+  "learnedRules": [
+    {
+      "id": "session_20261223_zero_chop_cuts",
+      "category": "pacing",
+      "rule": "Cortes de silêncio e respiro NUNCA podem picotar palavras ou cortar sílabas/consoantes (ex.: ataque de 'certificada', final de 'tributária'): validar RMS frame a frame (33 ms) em AMBAS as bordas exigindo < -54 dB com 3-4 frames de descida + 3 frames de subida da soundwave. Em pausas curtas ou bordas > -50 dB, manter o trecho contínuo. Sempre remover retakes/repetições antes dos silêncios.",
+      "reason": "Erros reais corrigidos nas intros Intro-Series (Aulas v2 com 37 clipes picotados e Vídeo Curto cortando 'cer-' e '-ri-a'); garante fala 100% fluida e consistente.",
+      "weight": 3.0,
+      "source": "user",
+      "updatedAt": "2026-12-23T14:35:59.910074Z"
+    },
+    {
+      "id": "session_20261223_logo_bbox_safezone",
+      "category": "broll",
+      "rule": "Bounding Box e Safe Zone obrigatórios para logos PNG na V2: SEMPRE medir dimensões e getbbox() reais do PNG do projeto antes de definir escala e validar top >= 5% (>=54px em 1080p), left >= 5%, right <= 95%. Calibração 16:9 validada: Brand-Badge.png (661x366) em Scale=150, Position=[0.5, 0.34] (+93px do topo); Brand-Logos-Lockup.png (14764x1929) em Scale=11.8, Position=[0.5, 0.31] (1742px). Nenhum elemento V2/V4 pode ultrapassar endSec da sequência.",
+      "reason": "Intro-Series a Scale=225 em Y=0.31 vazou 77px acima do topo do quadro; checagem matemática de bbox elimina 100% dos cortes de borda.",
+      "weight": 3.0,
+      "source": "user",
+      "updatedAt": "2026-12-23T14:35:59.910074Z"
+    },
+    {
+      "id": "session_20261223_alpha_captions_qtrle",
+      "category": "captions",
+      "rule": "Legendas Alpha V4 no Premiere 2027 Windows devem ser renderizadas exclusivamente em qtrle -pix_fmt argb com filtro 'format=rgba,colorchannelmixer=aa=0,ass=...:alpha=1,format=argb' e validação automática de transparência (alpha==0 > 85%), sempre trimadas exatamente no endSec da sequência.",
+      "reason": "ProRes 4444 sem colorchannelmixer=aa=0 e ass:alpha=1 produziu fundo preto opaco sobre o vídeo.",
+      "weight": 3.0,
+      "source": "user",
+      "updatedAt": "2026-12-23T14:35:59.910074Z"
+    },
+    {
+      "id": "session_20261223_intro_music_fadeout",
+      "category": "audio",
+      "rule": "Trilha sonora (A2) em Intros/Intermissões sem Tela Final: usar cama discreta (-32 dB em The_Brass_Pendulum; -36 dB em The Interview 01), trimada exatamente no endSec da fala com fade-out suave de 0.8s até -60 dB no encerramento (sem crescer para -18 dB quando não há End Card).",
+      "reason": "Padrão validado nas Intros Intro-Series (Aulas e Vídeo Curto) para encerramento limpo direto para o conteúdo.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T14:35:59.910074Z"
+    },
+    {
+      "id": "session_20261223_export_cbr50_preset",
+      "category": "narrative",
+      "rule": "Exportação padrão Corporate Ads Pro: usar preset Studio_MatchSource_H264_CBR50_MaxDepth_MaxQuality.epr (H.264 Match Source, CBR 50 Mbps, Renderizar em Profundidade Máxima, Qualidade Máxima de Renderização), sempre com workArea=0 (Entire Sequence), destino na pasta RENDER\\ (subpastas por bin em campanhas multi-formato) e auditoria pós-render obrigatória (ffprobe + blackdetect=0 + ebur128).",
+      "reason": "Padroniza 100% das entregas (21 anúncios Anúncios/Intro-Series + 2 intros) sem divergência de bitrate ou faixa de trabalho.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T14:35:59.910074Z"
+    },
+    {
+      "id": "user_1797993139362",
+      "category": "narrative",
+      "rule": "CTA 'SAIBA MAIS' em V2 nunca deve ficar empilhado estreito no centro atrás da cabeça do apresentador: em 16:9 usar 1 linha larga 'SAIBA   MAIS' (3 espaços no centro para enquadrar a cabeça, Scale=132, Y=0.20); em 1:1 usar 1 linha larga 'SAIBA  MAIS' (2 espaços, Scale=78, Y=0.155); em 9:16 usar 2 linhas gigantes 'SAIBA\\\\rMAIS' em Scale=148, Y=0.195 totalmente acima da cabeça.",
+      "reason": "Feedback final do editor: CTA SAIBA MAIS em 2 linhas estreitas ficava escondido atrás da cabeça do personagem; versão aberta lateralmente em 16:9/1:1 e gigante acima da cabeça em 9:16 garante leitura 100% desimpedida.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T02:32:19.357Z"
+    },
+    {
+      "id": "user_1797992814090",
+      "category": "narrative",
+      "rule": "Calibração final de V2 (letterings + logos) em 1:1 e 9:16 para alta presença visual sem ficar escondido atrás do apresentador: em 1:1 (1080x1080) usar AE.ADBE Capsule '  Scale' = round(S16 * 0.72) em Y=0.185 (2 linhas) / 0.195 (1 linha), logos em Y=0.27 (LogoA=76%, Intro-Series=118%, Brand-Lockup=6.8%); em 9:16 (1080x1920) usar '  Scale' = round(S16 * 0.74) em Y=0.18 (2 linhas) / 0.19 (1 linha) acima da cabeça, logos em Y=0.20 (LogoA=78%, Intro-Series=122%, Brand-Lockup=7.0%).",
+      "reason": "Feedback visual do editor: escala 0.56x deixava os letterings muito escondidos atrás do personagem em 1x1 e baixos demais em 9x16; 0.72x/0.74x com Y elevado garante preenchimento e legibilidade imediatos.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T02:26:54.085Z"
+    },
+    {
+      "id": "user_1797988630894",
+      "category": "pacing",
+      "rule": "Derivações 9:16 (1080x1920) e 1:1 (1080x1080) a partir de 6K BRAW 6176x3472: em 9:16 usar V1/V3 escala base 58% Position [0.5, 0.520] (zooms proporcionais S9=S16*58/37 com Y9=0.520+0.007595*(S9-58)), V2 letterings com AE.ADBE Capsule '  Scale' = round(S16*0.56) em Y=0.24-0.245, logos em Y=0.26 (LogoA=65%, Intro-Series=102%, Brand-Lockup=5.8%), V4 legendas nativas 1080x1920 fontSize=64 maxWords=3 marginV=420 e Tela Final STORY; em 1:1 manter V1/V3 escala 37% re-centralizada em X=0.5, V2 letterings '  Scale' = round(S16*0.56) em Y=0.21-0.22, logos em Y=0.32, V4 legendas nativas 1080x1080 fontSize=52 maxWords=3 marginV=110 e Tela Final FEED.",
+      "reason": "Padronização validada para entregas multi-formato da Corporate Ads Pro com preenchimento total (zero barras pretas) e respeito às Safe Zones de Reels/Shorts/Feed.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T01:17:10.890Z"
+    },
+    {
+      "id": "user_1797988630874",
+      "category": "audio",
+      "rule": "Trilha sonora (A2) deve atuar apenas como cama discreta sob o diálogo (estilo Música de Fundo Equilibrada do Áudio Essencial, máximo -18 dB no pico da Tela Final): usar -32 dB sob fala subindo suavemente (0.6s) para -18 dB na Tela Final para trilhas de ~-14 LUFS (The_Brass_Pendulum), e -36 dB sob fala subindo para -22 dB na Tela Final para trilhas mais altas de ~-10 LUFS (The Interview 01), sempre com Potência constante 30f no final.",
+      "reason": "Feedback direto do editor após revisão das 7 matrizes 16:9: diálogo deve ter destaque absoluto e trilha só cresce na entrada da Tela Final respeitando teto de -18 dB.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-23T01:17:10.867Z"
+    },
+    {
+      "id": "user_1797981813007",
+      "category": "broll",
+      "rule": "Corte limpo obrigatório antes da Tela Final: NENHUM lettering ou logo na V2 pode ultrapassar ou encostar no corte da Tela Final — encerrar sempre com margem mínima de 10 frames (~0.33s) ANTES do início da Tela Final (antes do início da transição Câmera de movimento de 25f V1 / 8f V3) para nunca vazar sobre a tela final.",
+      "reason": "Evita sobra inadmissível de lettering/logo após o encerramento do clipe e durante a transição de saída para a tela final (calibrado pelo usuário no SAIBA MAIS do VID01).",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-22T23:23:33.002Z"
+    },
+    {
+      "id": "user_1797981418831",
+      "category": "broll",
+      "rule": "Safe Zone obrigatória para letterings BadEdits na V2 em 16:9 (1920x1080): respeitar rigorosamente as Margens de Segurança de Título do Premiere (10% em cada borda -> largura máxima <= 1460px e altura na metade superior 108..540px). Usar 'Motion -> Position' em [0.5, 0.21] (2 linhas) ou [0.5, 0.21-0.23] (1 linha) e 'AE.ADBE Capsule ->   Scale' compacto: 1 linha máx. 190-200 (4-5 chars) / 130 (9 chars); 2 linhas máx. 132-138 (5-8 chars), 122 (10 chars), 112 (11 chars), 96 (13 chars) — nunca exceder 200 (1 linha) ou 138 (2 linhas) para nunca cortar no topo nem estourar as laterais.",
+      "reason": "Preferência definitiva do usuário por letterings mais compactos do meio para cima, sempre dentro das margens de segurança de título do Premiere Pro.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-22T23:16:58.825Z"
+    },
+    {
+      "id": "user_1797980695688",
+      "category": "broll",
+      "rule": "Posicionamento vertical (Motion -> Position Y) dos letterings BadEdits na V2 em 16:9: devem ocupar do meio para cima (referência calibrada pelo usuário em Y=0.20 / ~216px para blocos de 2 linhas em Scale 130-195, e Y=0.23-0.29 para palavras/blocos gigantes em Scale 220-360 para nunca cortar no topo), nunca em Y=0.42-0.48 onde ficam escondidos atrás do tronco.",
+      "reason": "Calibração direta feita pelo usuário no lettering PRINCIPAIS ALTERAÇÕES (15s) em Y=0.1998 para deixar os letterings visíveis do meio para cima atrás da cabeça/ombros.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-22T23:04:55.682Z"
+    },
+    {
+      "id": "user_1797980444776",
+      "category": "broll",
+      "rule": "Letterings BadEdits na V2 em 16:9 devem preencher quase toda a largura do quadro (~1700-1850px) atrás do apresentador para não ficarem escondidos atrás do tronco: calibrar '  Scale' em AE.ADBE Capsule proporcionalmente à maior linha (ex.: 4 chars=360, 5 chars=270-300, 6 chars=245, 7 chars=220, 8 chars=192-195, 9-10 chars=158-175, 11-13 chars=132-150), priorizando 2 linhas em expressões compostas e cobrindo gancho, temas, promessa e CTA.",
+      "reason": "Evita que o lettering fique pequeno/escondido atrás da silhueta do apresentador na V3 e aumenta o impacto visual em todo o criativo.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-22T23:00:44.770Z"
+    },
+    {
+      "id": "user_1797874045338",
+      "category": "narrative",
+      "rule": "Intros e intermissões de YouTube (sem tela final 5s): quando o roteiro encerrar com chamada direta para o conteúdo ('bora para o vídeo/aula'), manter arquitetura completa V1–V4 (cortes de respiro, BadEdits+logos V2, recorte V3, legendas Alpha V4 em Y=420px, voz +9 dB preservando FX da A1 e trilha A2 com ducking -18/-24 dB), omitindo a tela final de 5s.",
+      "reason": "Diferencia anúncios de performance (com tela final 5s) de intros/intermissões integradas ao conteúdo do YouTube.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-21T17:27:25.334Z"
+    },
+    {
+      "id": "user_1797874045320",
+      "category": "broll",
+      "rule": "Transições Movimento de estouro (10f) EXCLUSIVAS nos logos PNG da V2 (ZERO transições nos letterings .mogrt): letterings BadEdits já possuem animação própria e nunca devem receber transições de vídeo. Ao aplicar via QE DOM (transitions.apply), sempre calcular o índice QE real contando gaps vazios (qeIndex = 2 * clipIndex + 1 com gaps >= 2 frames) para nunca acertar letterings.",
+      "reason": "Mantém os letterings limpos com sua animação nativa BadEdits e evita o bug de índice QE que deslocava transições para letterings anteriores.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-21T17:27:25.317Z"
+    },
+    {
+      "id": "user_1797874045297",
+      "category": "zoom",
+      "rule": "Variação assertiva de zoom (Jump Zoom em trocas de clipe + Snap In/Out): alternar Jump Zoom seco nos cortes (escala fechada estática 42.55%–45.14% em trocas de clipe, Jump-In+Snap-Out e Snap-In+Jump-Out) com Snap In/Out animados apenas em frases-chave de gancho, dor, promessa ou CTA — nunca aplicar zooms genéricos/repetitivos em todo espaço vazio. Travar rigorosamente em 100% (escala base 37%, Y=0.562037) durante TODOS os letterings E logos da V2, sempre espelhado em V1/V3 com headroom lock (Y = 0.562037 + 0.013502 * (S - 37.0)).",
+      "reason": "Evita repetitividade de usar só snap in/out, dá ritmo dinâmico nos cortes e garante que os letterings e logos atrás do personagem fiquem sempre visíveis e estáveis.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-21T17:27:25.292Z"
+    },
+    {
+      "id": "user_1797458191747",
+      "category": "color",
+      "rule": "Grade Lumetri base Corporate Ads Pro: exposure 0.3, contrast 10, highlights 5, shadows -10, whites 5, blacks 0, temperature 5, saturation 110, vibrance 10.",
+      "reason": "Identidade colorimétrica padrão aprovada para os criativos da marca.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T21:56:31.741Z"
+    },
+    {
+      "id": "user_1797458186730",
+      "category": "narrative",
+      "rule": "Reframe multi-formato (16:9 -> 9:16 e 1:1): base 16:9 (1920x1080, 30fps) em BRAW 6K com sobra (Escala 37%); clonar para _9x16 (1080x1920, apresentador centralizado em X=540px, base 60%, zero barras pretas) e _1x1 (1080x1080, X=540px, base 37%), ajustando V2, legenda na V4 e tela final na V1.",
+      "reason": "Aproveita resolução 6K sem barras pretas e mantém todo o grafismo dentro do quadro vertical e quadrado.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T21:56:26.725Z"
+    },
+    {
+      "id": "user_1797458181328",
+      "category": "captions",
+      "rule": "Legendas animadas Alpha por formato: renderizar .mov transparente (qtrle argb, zero fundo preto, Montserrat, destaque #FF9D2E) nativo para cada proporção (1920x1080, 1080x1920, 1080x1080) na V4 (trackIndex: 3); em 16:9 posicionar em Y=420px ([0.5, 0.3888889]); em 9:16 e 1:1 centralizar [0.5, 0.5] com Escala 100%.",
+      "reason": "Garante canal Alpha limpo sem sobrepor fundo preto e posicionamento adequado em cada formato.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T21:56:21.325Z"
+    },
+    {
+      "id": "user_1797458176801",
+      "category": "zoom",
+      "rule": "Tela final padronizada: 5s na V1 com a arte específica do produto e formato (Capa-Rota YT/S/F, TelaFinal_PosRT YOUTUBE/STORY/FEED), efeito FilmImpact 'Aumentar' em 'Crescimento (%/s) = 2' (2%) e transição 'Câmera de movimento' (25 frames centralizada no corte na V1 e 8 frames no fim da V3).",
+      "reason": "Fechamento consistente por produto/formato com aumento sutil de 2% e saída limpa da máscara V3.",
+      "weight": 2.5,
+      "source": "user",
+      "updatedAt": "2026-12-16T21:56:16.798Z"
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-16T21:55:59.563Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (audio): Loudness e trilha musical com ducking: normalizar voz para -14 LUFS (-1.0 dBTP max; mídia BRAW em -23 LUFS requer +9 dB); variar aleatoriamente entre as trilhas do projeto em volume de fundo equilibrado com automação/ducking de keyframes guiada pela faixa de diálogo (padrão Áudio Essencial)."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:04.637Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (zoom): Zoom dinâmico com trava de headroom e espelhamento V1/V3: aplicar zoom in/out de no máximo 125% sobre a escala base (16:9: 37%->46.25%; 9:16: 60%->75%; 1:1: 37%->46.25%), sempre animando Posição Y em sincronia com Escala para nunca cortar a cabeça; espelhar identicamente em V1 e V3; travar em 100% (escala base) durante logos/imagens na V2 e no clipe imediatamente anterior à tela final."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:08.332Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Letterings .mogrt atrás do apresentador: substituir textos da timeline TXT sincronizados com a fala na V2 (componente AE.ADBE Capsule, propriedade '  Scale'), usando tamanhos grandes para legibilidade atrás da cabeça e recalibrando escala e posição Y em 9:16 e 1:1 para manter tudo dentro do quadro."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:12.618Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Logos PNG na V2 com escala estática + transição Movimento de estouro (10f): usar Brand-Logos-Lockup quando falar 'Corporate Ads Pro' (além de rota-contabil, Intro-Series-fundo transparente, etc.). Nunca usar keyframes de escala em PNGs estáticos (causa piscada/variação por inPointSec=3600); usar escala e posição estáticas seguras por formato (16:9, 9:16, 1:1) com transição nativa 'Movimento de estouro' (Transições de vídeo -> Animação) de no máximo 10 frames na entrada e 10 frames na saída."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:16.798Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (zoom): Tela final padronizada: 5s na V1 com a arte específica do produto e formato (Capa-Rota YT/S/F, TelaFinal_PosRT YOUTUBE/STORY/FEED), efeito FilmImpact 'Aumentar' em 'Crescimento (%/s) = 2' (2%) e transição 'Câmera de movimento' (25 frames centralizada no corte na V1 e 8 frames no fim da V3)."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:21.325Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (captions): Legendas animadas Alpha por formato: renderizar .mov transparente (qtrle argb, zero fundo preto, Montserrat, destaque #FF9D2E) nativo para cada proporção (1920x1080, 1080x1920, 1080x1080) na V4 (trackIndex: 3); em 16:9 posicionar em Y=420px ([0.5, 0.3888889]); em 9:16 e 1:1 centralizar [0.5, 0.5] com Escala 100%."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:26.725Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (narrative): Reframe multi-formato (16:9 -> 9:16 e 1:1): base 16:9 (1920x1080, 30fps) em BRAW 6K com sobra (Escala 37%); clonar para _9x16 (1080x1920, apresentador centralizado em X=540px, base 60%, zero barras pretas) e _1x1 (1080x1080, X=540px, base 37%), ajustando V2, legenda na V4 e tela final na V1."
+    },
+    {
+      "timestamp": "2026-12-16T21:56:31.741Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (color): Grade Lumetri base Corporate Ads Pro: exposure 0.3, contrast 10, highlights 5, shadows -10, whites 5, blacks 0, temperature 5, saturation 110, vibrance 10."
+    },
+    {
+      "timestamp": "2026-12-21T17:27:25.292Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (zoom): Variação assertiva de zoom (Jump Zoom em trocas de clipe + Snap In/Out): alternar Jump Zoom seco nos cortes (escala fechada estática 42.55%–45.14% em trocas de clipe, Jump-In+Snap-Out e Snap-In+Jump-Out) com Snap In/Out animados apenas em frases-chave de gancho, dor, promessa ou CTA — nunca aplicar zooms genéricos/repetitivos em todo espaço vazio. Travar rigorosamente em 100% (escala base 37%, Y=0.562037) durante TODOS os letterings E logos da V2, sempre espelhado em V1/V3 com headroom lock (Y = 0.562037 + 0.013502 * (S - 37.0))."
+    },
+    {
+      "timestamp": "2026-12-21T17:27:25.317Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Transições Movimento de estouro (10f) EXCLUSIVAS nos logos PNG da V2 (ZERO transições nos letterings .mogrt): letterings BadEdits já possuem animação própria e nunca devem receber transições de vídeo. Ao aplicar via QE DOM (transitions.apply), sempre calcular o índice QE real contando gaps vazios (qeIndex = 2 * clipIndex + 1 com gaps >= 2 frames) para nunca acertar letterings."
+    },
+    {
+      "timestamp": "2026-12-21T17:27:25.334Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (narrative): Intros e intermissões de YouTube (sem tela final 5s): quando o roteiro encerrar com chamada direta para o conteúdo ('bora para o vídeo/aula'), manter arquitetura completa V1–V4 (cortes de respiro, BadEdits+logos V2, recorte V3, legendas Alpha V4 em Y=420px, voz +9 dB preservando FX da A1 e trilha A2 com ducking -18/-24 dB), omitindo a tela final de 5s."
+    },
+    {
+      "timestamp": "2026-12-22T23:00:44.770Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Letterings BadEdits na V2 em 16:9 devem preencher quase toda a largura do quadro (~1700-1850px) atrás do apresentador para não ficarem escondidos atrás do tronco: calibrar '  Scale' em AE.ADBE Capsule proporcionalmente à maior linha (ex.: 4 chars=360, 5 chars=270-300, 6 chars=245, 7 chars=220, 8 chars=192-195, 9-10 chars=158-175, 11-13 chars=132-150), priorizando 2 linhas em expressões compostas e cobrindo gancho, temas, promessa e CTA."
+    },
+    {
+      "timestamp": "2026-12-22T23:04:55.682Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Posicionamento vertical (Motion -> Position Y) dos letterings BadEdits na V2 em 16:9: devem ocupar do meio para cima (referência calibrada pelo usuário em Y=0.20 / ~216px para blocos de 2 linhas em Scale 130-195, e Y=0.23-0.29 para palavras/blocos gigantes em Scale 220-360 para nunca cortar no topo), nunca em Y=0.42-0.48 onde ficam escondidos atrás do tronco."
+    },
+    {
+      "timestamp": "2026-12-22T23:16:58.825Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Safe Zone obrigatória para letterings BadEdits na V2 em 16:9 (1920x1080): respeitar rigorosamente as Margens de Segurança de Título do Premiere (10% em cada borda -> largura máxima <= 1460px e altura na metade superior 108..540px). Usar 'Motion -> Position' em [0.5, 0.21] (2 linhas) ou [0.5, 0.21-0.23] (1 linha) e 'AE.ADBE Capsule ->   Scale' compacto: 1 linha máx. 190-200 (4-5 chars) / 130 (9 chars); 2 linhas máx. 132-138 (5-8 chars), 122 (10 chars), 112 (11 chars), 96 (13 chars) — nunca exceder 200 (1 linha) ou 138 (2 linhas) para nunca cortar no topo nem estourar as laterais."
+    },
+    {
+      "timestamp": "2026-12-22T23:23:07.856515+00:00",
+      "kind": "learn_from_diff",
+      "sequenceName": "12222026_ANUNCIOS_ROTA_VID01",
+      "summary": "Ajustes finos menores sincronizados."
+    },
+    {
+      "timestamp": "2026-12-22T23:23:33.002Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (broll): Corte limpo obrigatório antes da Tela Final: NENHUM lettering ou logo na V2 pode ultrapassar ou encostar no corte da Tela Final — encerrar sempre com margem mínima de 10 frames (~0.33s) ANTES do início da Tela Final (antes do início da transição Câmera de movimento de 25f V1 / 8f V3) para nunca vazar sobre a tela final."
+    },
+    {
+      "timestamp": "2026-12-23T01:17:10.867Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (audio): Trilha sonora (A2) deve atuar apenas como cama discreta sob o diálogo (estilo Música de Fundo Equilibrada do Áudio Essencial, máximo -18 dB no pico da Tela Final): usar -32 dB sob fala subindo suavemente (0.6s) para -18 dB na Tela Final para trilhas de ~-14 LUFS (The_Brass_Pendulum), e -36 dB sob fala subindo para -22 dB na Tela Final para trilhas mais altas de ~-10 LUFS (The Interview 01), sempre com Potência constante 30f no final."
+    },
+    {
+      "timestamp": "2026-12-23T01:17:10.890Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (pacing): Derivações 9:16 (1080x1920) e 1:1 (1080x1080) a partir de 6K BRAW 6176x3472: em 9:16 usar V1/V3 escala base 58% Position [0.5, 0.520] (zooms proporcionais S9=S16*58/37 com Y9=0.520+0.007595*(S9-58)), V2 letterings com AE.ADBE Capsule '  Scale' = round(S16*0.56) em Y=0.24-0.245, logos em Y=0.26 (LogoA=65%, Intro-Series=102%, Brand-Lockup=5.8%), V4 legendas nativas 1080x1920 fontSize=64 maxWords=3 marginV=420 e Tela Final STORY; em 1:1 manter V1/V3 escala 37% re-centralizada em X=0.5, V2 letterings '  Scale' = round(S16*0.56) em Y=0.21-0.22, logos em Y=0.32, V4 legendas nativas 1080x1080 fontSize=52 maxWords=3 marginV=110 e Tela Final FEED."
+    },
+    {
+      "timestamp": "2026-12-23T02:26:54.085Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (narrative): Calibração final de V2 (letterings + logos) em 1:1 e 9:16 para alta presença visual sem ficar escondido atrás do apresentador: em 1:1 (1080x1080) usar AE.ADBE Capsule '  Scale' = round(S16 * 0.72) em Y=0.185 (2 linhas) / 0.195 (1 linha), logos em Y=0.27 (LogoA=76%, Intro-Series=118%, Brand-Lockup=6.8%); em 9:16 (1080x1920) usar '  Scale' = round(S16 * 0.74) em Y=0.18 (2 linhas) / 0.19 (1 linha) acima da cabeça, logos em Y=0.20 (LogoA=78%, Intro-Series=122%, Brand-Lockup=7.0%)."
+    },
+    {
+      "timestamp": "2026-12-23T02:32:19.357Z",
+      "kind": "record_rule",
+      "sequenceName": "manual",
+      "summary": "Regra adicionada (narrative): CTA 'SAIBA MAIS' em V2 nunca deve ficar empilhado estreito no centro atrás da cabeça do apresentador: em 16:9 usar 1 linha larga 'SAIBA   MAIS' (3 espaços no centro para enquadrar a cabeça, Scale=132, Y=0.20); em 1:1 usar 1 linha larga 'SAIBA  MAIS' (2 espaços, Scale=78, Y=0.155); em 9:16 usar 2 linhas gigantes 'SAIBA\\\\rMAIS' em Scale=148, Y=0.195 totalmente acima da cabeça."
+    },
+    {
+      "timestamp": "2026-12-23T14:35:59.910074Z",
+      "kind": "record_rule",
+      "sequenceName": "session_lessons_20261223",
+      "summary": "Regra adicionada (narrative): Exportação padrão Corporate Ads Pro: usar preset Studio_MatchSource_H264_CBR50_MaxDepth_MaxQuality.epr (H.264 Match Source, CBR 50 Mbps, Renderizar em Profundidade Máxima, Qualidade Máxima de Renderização), sempre com workArea=0 (Entire Sequence), destino na pasta RENDER\\ (subpastas por bin em campanhas multi-formato) e auditoria pós-render obrigatória (ffprobe + blackdetect=0 + ebur128)."
+    },
+    {
+      "timestamp": "2026-12-23T14:35:59.910074Z",
+      "kind": "record_rule",
+      "sequenceName": "session_lessons_20261223",
+      "summary": "Regra adicionada (audio): Trilha sonora (A2) em Intros/Intermissões sem Tela Final: usar cama discreta (-32 dB em The_Brass_Pendulum; -36 dB em The Interview 01), trimada exatamente no endSec da fala com fade-out suave de 0.8s até -60 dB no encerramento (sem crescer para -18 dB quando não há End Card)."
+    },
+    {
+      "timestamp": "2026-12-23T14:35:59.910074Z",
+      "kind": "record_rule",
+      "sequenceName": "session_lessons_20261223",
+      "summary": "Regra adicionada (captions): Legendas Alpha V4 no Premiere 2027 Windows devem ser renderizadas exclusivamente em qtrle -pix_fmt argb com filtro 'format=rgba,colorchannelmixer=aa=0,ass=...:alpha=1,format=argb' e validação automática de transparência (alpha==0 > 85%), sempre trimadas exatamente no endSec da sequência."
+    },
+    {
+      "timestamp": "2026-12-23T14:35:59.910074Z",
+      "kind": "record_rule",
+      "sequenceName": "session_lessons_20261223",
+      "summary": "Regra adicionada (broll): Bounding Box e Safe Zone obrigatórios para logos PNG na V2: SEMPRE medir dimensões e getbbox() reais do PNG do projeto antes de definir escala e validar top >= 5% (>=54px em 1080p), left >= 5%, right <= 95%. Calibração 16:9 validada: Brand-Badge.png (661x366) em Scale=150, Position=[0.5, 0.34] (+93px do topo); Brand-Logos-Lockup.png (14764x1929) em Scale=11.8, Position=[0.5, 0.31] (1742px). Nenhum elemento V2/V4 pode ultrapassar endSec da sequência."
+    },
+    {
+      "timestamp": "2026-12-23T14:35:59.910074Z",
+      "kind": "record_rule",
+      "sequenceName": "session_lessons_20261223",
+      "summary": "Regra adicionada (pacing): Cortes de silêncio e respiro NUNCA podem picotar palavras ou cortar sílabas/consoantes (ex.: ataque de 'certificada', final de 'tributária'): validar RMS frame a frame (33 ms) em AMBAS as bordas exigindo < -54 dB com 3-4 frames de descida + 3 frames de subida da soundwave. Em pausas curtas ou bordas > -50 dB, manter o trecho contínuo. Sempre remover retakes/repetições antes dos silêncios."
+    }
+  ],
+  "updatedAt": "2026-12-23T14:35:59.910074Z",
+  "builtIn": false
+}

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build (ES3 JSX Lint + Apple Glass Sync + TypeScript)
+        run: npm run build
+
+      - name: Run TypeScript tests (Vitest)
+        env:
+          PREMIERE_BRIDGE_NO_SESSION_FILE: '1'
+        run: npm test
+
+      - name: Run Python Media Worker unit tests
+        env:
+          PYTHONPATH: src/services/media-worker/src:src
+        run: python -m unittest discover -s tests/py -v

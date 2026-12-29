@@ -1,20 +1,16 @@
 {
   "name": "premiere-pro-studio-mcp",
-  "version": "1.0.0",
+  "version": "4.2.0",
   "private": true,
-  "description": "Spec-driven Adobe Premiere Pro 2027+ MCP server, hybrid UXP/CEP bridge, CUDA/FFmpeg AI media worker, and Antigravity plugin.",
+  "description": "Premiere Pro Studio MCP v4.2 — 26 cohesive super-tools, hybrid UXP/CEP ES3 bridge, Apple Glass UI, and local CUDA/FFmpeg Python AI worker.",
   "type": "module",
-  "workspaces": [
-    "packages/contracts",
-    "packages/bridge-hub",
-    "packages/mcp-server"
-  ],
   "scripts": {
-    "sync:catalog": "node scripts/sync-command-catalog.mjs",
-    "build": "node scripts/sync-command-catalog.mjs && tsc -b packages/contracts packages/bridge-hub packages/mcp-server",
-    "typecheck": "tsc -b --noEmit packages/contracts packages/bridge-hub packages/mcp-server",
+    "build:jsx": "node infra/scripts/build-cep-jsx.mjs",
+    "sync:panel": "node infra/scripts/sync-panel-assets.mjs",
+    "build": "node infra/scripts/build-cep-jsx.mjs && node infra/scripts/sync-panel-assets.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "clean": "node -e \"const fs=require('fs'); for(const p of ['packages/contracts/dist','packages/bridge-hub/dist','packages/mcp-server/dist','packages/contracts/tsconfig.tsbuildinfo','packages/bridge-hub/tsconfig.tsbuildinfo','packages/mcp-server/tsconfig.tsbuildinfo']) fs.rmSync(p,{recursive:true,force:true});\""
+    "clean": "node -e \"const fs=require('fs'); for(const p of ['dist']) fs.rmSync(p,{recursive:true,force:true});\""
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
